@@ -278,7 +278,7 @@ Abhaya Libre matches exactly (default features and `ss09`). Ralex and Yaldevi di
 where a glyph the font already has is now reachable (a ligature its own features never form,
 or Yaldevi's `kSsa`/`shree` in its stale build); see the report for the glyphs.
 
-**Sinhala acceptance** (Abhaya Libre so far): the hand-written features (from the source, or
+**Sinhala acceptance** (Abhaya Libre and Maname): the hand-written features (from the source, or
 a frozen copy in `tests/fixtures/sinhala-baselines/`) and the generated ones are compiled
 into the same synthetic font and shaped over ~15,500 strings: every consonant × every sign;
 yansaya, rakar and repaya on every consonant with signs; every conjunct and touching pair in

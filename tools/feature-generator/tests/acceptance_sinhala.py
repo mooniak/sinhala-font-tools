@@ -80,6 +80,8 @@ class FontCase:
 CASES = {
     "abhaya": FontCase(
         "abhaya", FONT_REPOS / "abhaya-libre-font/sources/AbhayaLibre.glyphspackage"),
+    "maname": FontCase(
+        "maname", FONT_REPOS / "maname-font/sources/Maname.glyphspackage"),
 }
 
 
@@ -377,6 +379,13 @@ def _has(seq, pred) -> bool:
 # Known items from the plan. Each: (id, description, predicate on a Difference). The first
 # that matches wins, so list the specific ones first.
 KNOWN = [
+    # Maname (checked first: in Abhaya the hand-written features show touch-sinh too, so
+    # neither matches there).
+    ("M1", "touching cluster shows touch-sinh and its dist (hand: formed in akhn, where "
+           "HarfBuzz hid it as a blank ZWJ, so the cluster was never tightened)",
+     lambda d: "touch-sinh" in d.generated and "touch-sinh" not in d.hand),
+    ("M2", "ss02: ෆ්‍ර් takes the drawn fpR (hand: no rule for it)",
+     lambda d: d.feature == "ss02" and "fpR-sinh" in d.generated and "fR-sinh" in d.hand),
     ("T1", "repaya on a touching cluster (hand: plain, after the first consonant; generated: "
            "over the join, or over the first consonant before ි/ී, from sources/lankafea)",
      lambda d: REPAYA in d.text and ZWJ + VIRAMA in d.text),
