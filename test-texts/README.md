@@ -32,6 +32,10 @@ derived from Pablo Impallari's Font Testing Page): the akshara lettering sheet, 
 strings, with the markup stripped. Its Latin text, hinting charset, world-script blocks and Latin kerning strings were
 not imported. Credits are in each file's frontmatter (`source:` is the upstream repo).
 
+`tamil-signs-and-groups`, `tamil-pulli-and-ligatures` and `tamil-traditional-orthography` are Mooniak's own, built on
+the LankaGlyphset Tamil standard: the vowel signs by shape group, pulli clusters and the க்ஷ / ஸ்ரீ ligatures, and the
+pre-1978 forms. The last sets `features: ss09` in its frontmatter, so the proof tool shows it with that stylistic set on.
+
 ## Generated text
 
 [`generated/`](generated/) holds realistic text written by
