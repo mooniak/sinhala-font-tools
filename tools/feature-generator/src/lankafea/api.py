@@ -104,10 +104,10 @@ def build_fea(
     # User routing of rule groups into dlig / ssNN / ... (after every generator
     # and injection has contributed, so any group can be addressed).
     group_warnings, moved = assign_mod.apply_groups(doc, asg)
-    if profile.model != "tamil":
-        # A group routed into a stylistic set (AnusvaraSha -> ss03) makes the feature
-        # after generation named the others: name them all now.
-        generators._name_features(doc, specs, (options or {}).get("featureNames") or {})
+    # ssNN display names, for both scripts: the font's own (featureNames), else the
+    # standard's. Named here, after routing, because a group routed into a stylistic set
+    # (AnusvaraSha -> ss03) makes the feature after generation named the others.
+    generators._name_features(doc, specs, (options or {}).get("featureNames") or {})
 
     # Adopt the font's own names for control glyphs (e.g. U+200D encoded as
     # 'zwj') before gating, so a nonstandard name doesn't kill the rules.

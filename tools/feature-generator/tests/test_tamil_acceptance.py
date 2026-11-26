@@ -43,6 +43,9 @@ def test_abhaya_the_descriptive_pole_matches_exactly(tmp_path):
     case = A.CASES["abhaya"]
     if not A.available(case):
         pytest.skip("abhaya: source, build or alias table not found")
+    if A.source_is_migrated(case):
+        pytest.skip("abhaya: source already uses the standard's names; the committed build "
+                    "(old names) can no longer be mapped")
     r = A.run("abhaya", tmp_path)
     assert r.differences == [] and r.traditional_differences == []
     assert r.traditional_comparable

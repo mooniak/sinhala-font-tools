@@ -28,6 +28,13 @@ Conventional Commits — see [../../docs/versioning.md](../../docs/versioning.md
 - **Stylistic set names**: `featureNames` from the font settings, else the standard's name
   for the set ("ss01 Da Forms" → "Da Forms"); a set made by routing is named too.
 - **`rlig`** has a place in the canonical feature order (after `psts`).
+- **Tamil stylistic set names**: `featureNames` (the font's `tamil:` section) now names Tamil
+  sets too, else the standard's name ("ss09 Traditional orthography"). Before, Tamil `ss09`
+  had no name.
+- **Alias tables claim the font's glyph**: an explicit `--aliases` entry takes that glyph out
+  of the automatic `--adopt-legacy-names` renames, so a font can keep a legacy glyph out of a
+  role (`iisign-taml.alt1: iisign.alt1-taml` stops it becoming `iisign-taml.la`) instead of
+  `migrate` reporting a clash.
 - **Writing back into the source itself only changes its layout code**: `--glyphs-out` with
   the source's own path replaces the `classes`, `featurePrefixes` and `features` blocks of
   the existing file and leaves every other byte alone (a glyphsLib round trip re-quotes

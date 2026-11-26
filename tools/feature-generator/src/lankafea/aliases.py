@@ -102,7 +102,12 @@ def compute_aliases(inventory: FontInventory,
     if legacy_tamil:
         aliases.update(legacy_tamil_aliases(inventory, namespace))
     if extra:
-        aliases.update(extra)              # an explicit table wins
+        # An explicit table wins, for the font's glyph as well as for the standard name:
+        # a glyph it names is taken out of the automatic aliases, so a font can keep a
+        # legacy glyph out of a role (Abhaya's unused iisign.alt1 is not the la-group ீ).
+        claimed = set(extra.values())
+        aliases = {std: actual for std, actual in aliases.items() if actual not in claimed}
+        aliases.update(extra)
     return aliases
 
 

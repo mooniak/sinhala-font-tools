@@ -878,7 +878,7 @@ sub va-taml	isign-taml	by	vI-taml	;
 sub zha-taml	isign-taml	by	zhI-taml	;
 sub lla-taml	isign-taml	by	llI-taml	;
 sub rra-taml	isign-taml	by	rrI-taml	;
-sub nna2-taml	isign-taml	by	nna2-i-taml	;
+sub nnna-taml	isign-taml	by	nnnI-taml	;
 sub ja-taml	isign-taml	by	jI-taml	;
 sub ssa-taml	isign-taml	by	ssI-taml	;
 sub sa-taml	isign-taml	by	sI-taml	;
@@ -905,7 +905,7 @@ sub va-taml	iisign-taml	by	vIi-taml	;
 sub zha-taml	iisign-taml	by	zhIi-taml	;
 sub lla-taml	iisign-taml	by	llIi-taml	;
 sub rra-taml	iisign-taml	by	rrIi-taml	;
-sub nna2-taml	iisign-taml	by	nna2-ii-taml	;
+sub nnna-taml	iisign-taml	by	nnnIi-taml	;
 sub ja-taml	iisign-taml	by	jIi-taml	;
 sub ssa-taml	iisign-taml	by	ssIi-taml	;
 sub sa-taml	iisign-taml	by	sIi-taml	;
@@ -925,7 +925,7 @@ lookup post_base_sub_1 {
     sub nna-taml usign-taml by nnU-taml;
     sub ta-taml usign-taml by tU-taml;
     sub na-taml usign-taml by nU-taml;
-    sub nna2-taml usign-taml by nna2-u-taml;
+    sub nnna-taml usign-taml by nnnU-taml;
     sub pa-taml usign-taml by pU-taml;
 	sub ma-taml usign-taml by mU-taml;
     sub ra-taml usign-taml by rU-taml;
@@ -952,7 +952,7 @@ lookup post_base_sub_2 {
     sub nna-taml uusign-taml by nnUu-taml;
     sub ta-taml uusign-taml by tUu-taml;
     sub na-taml uusign-taml by nUu-taml;
-    sub nna2-taml uusign-taml by nna2-uu-taml;
+    sub nnna-taml uusign-taml by nnnUu-taml;
     sub pa-taml uusign-taml by pUu-taml;
     sub ya-taml uusign-taml by yUu-taml;
     sub ma-taml uusign-taml by mUu-taml;
@@ -971,7 +971,7 @@ lookup post_base_sub_2 {
 
 
 lookup post_base_sub_3{
-    sub @TA_MATRA_U_1 usign-taml' by usign.alt1-taml;
+    sub @TA_MATRA_U_1 usign-taml' by usign-taml.pa;
  } post_base_sub_3;
 
 
@@ -1243,11 +1243,11 @@ featureNames {
   name "Tamil old orthography ligatures";
 };
 sub nna-taml aasign-taml by nnAa-taml;
-sub nna2-taml aasign-taml by nna2-aa-taml;
+sub nnna-taml aasign-taml by nnnAa-taml;
 sub rra-taml aasign-taml by rrAa-taml;
 
 sub aisign-taml nna-taml by nnAi-taml;
-sub aisign-taml nna2-taml by nna2-ai-taml;
+sub aisign-taml nnna-taml by nnnAi-taml;
 sub aisign-taml la-taml by lAi-taml;
 sub aisign-taml lla-taml by llAi-taml;
 } ss09;

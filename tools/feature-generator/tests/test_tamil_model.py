@@ -162,6 +162,16 @@ def test_traditional_forms_only_with_ss09(tmp_path):
     assert shape_names(font, "ணை", {"ss09": True}) == ["nnAi-taml"]
 
 
+
+def test_ss09_is_named():
+    """ss09 takes the standard's name, or the font's own (featureNames) when it has one."""
+    inv = FontInventory.from_names(STANDARD | ALTERNATES)
+    assert 'name "Traditional orthography";' in build_fea("tamil", inv, level=2).fea
+    own = build_fea("tamil", inv, level=2,
+                    options={"featureNames": {"ss09": "Tamil old orthography ligatures"}})
+    assert 'name "Tamil old orthography ligatures";' in own.fea
+    assert "Traditional orthography" not in own.fea
+
 def test_alternate_ra_is_a_real_glyph(tmp_path):
     font, _ = build_and_shape(tmp_path)
     assert shape_names(font, "ரி") == ["ra-taml", "isign-taml"]               # modern: plain ரி
@@ -295,6 +305,19 @@ def test_alias_table_names_the_fonts_own_glyphs():
     fea = build_fea("tamil", inv, level=2, aliases={"isign-taml.ka": "isign.alt5-taml"}).fea
     assert "by isign.alt5-taml" in fea and "isign-taml.ka" not in fea
 
+
+
+def test_alias_table_can_keep_a_legacy_glyph_out_of_a_role():
+    """An explicit entry claims the font's glyph, so the deterministic legacy rename of the
+    same glyph (iisign.alt1 -> iisign-taml.la) is dropped rather than doubled."""
+    from lankafea.aliases import compute_aliases
+    inv = FontInventory.from_names({"iisign-taml", "iisign.alt1-taml", "usign.alt1-taml"})
+    auto = compute_aliases(inv, legacy_tamil=True)
+    assert auto["iisign-taml.la"] == "iisign.alt1-taml"
+    kept = compute_aliases(inv, {"iisign-taml.alt1": "iisign.alt1-taml"}, legacy_tamil=True)
+    assert "iisign-taml.la" not in kept
+    assert kept["iisign-taml.alt1"] == "iisign.alt1-taml"
+    assert kept["usign-taml.pa"] == "usign.alt1-taml"      # other legacy renames stay
 
 def test_alias_file_loads_yaml_and_json(tmp_path):
     from lankafea.aliases import load_alias_file

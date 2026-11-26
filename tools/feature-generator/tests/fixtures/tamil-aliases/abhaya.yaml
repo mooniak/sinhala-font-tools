@@ -1,6 +1,25 @@
-# Abhaya Libre draws a dedicated glyph for every consonant + ி/ீ (its isign.altN glyphs
-# are used as components inside them, not selected by a feature), so no shape group is
-# needed to match its shaping. Only the two numbers confirmed from its glyph components
-# are listed; alt3-alt7 are unverified and deliberately left out.
+# Abhaya Libre's Tamil shape groups. Abhaya draws a dedicated glyph for every consonant + ி/ீ,
+# so its features never select an isign alternate; the alternates exist for design.
+#
+# Verified 2026-11-26:
+#   alt1, alt2  from the glyphs that use them as components: ngI pI vI yI use alt1,
+#               mI zhI use alt2. Both were redrawn in 2021 and are current.
+#   alt3-alt7   from the 2017 source (commit 21c42e28; a17c453c dropped the classes):
+#               @TA_MATRA_I_3 = [la sa], _4 = [ca], _5 = [ka ta], _6 = [nya na],
+#               _7 = [nga pa ya va]. Their outlines and widths are unchanged since 2017.
+#
+# alt3-alt7 are deliberately NOT mapped to the group names. Named .la/.ca/.ka/.na, the
+# generated features would select them wherever a ligature can't form (e.g. ச + ZWJ + ி),
+# and these 2017 drawings don't fit today's letters (alt4 has no advance in the Bold
+# master, so ச‍ி collides with the next letter). Left out, they keep their numbers after the
+# namespace (isign-taml.alt3 ... alt7, by --adopt-legacy-names) and shaping is unchanged.
+# alt7 is a second pa-group alternate besides alt1; 2017's alt1 was [ssa kSsa] and that
+# drawing is gone, so there is no ssa-group alternate.
 isign-taml.pa: isign.alt1-taml
 isign-taml.ma: isign.alt2-taml
+
+# iisign.alt1 is not the la-group ீ (that is what --adopt-legacy-names would make it): it is
+# a later redraw of plain ீ with a 600-unit advance, used by no glyph and no feature, and the
+# 2017 la-group drawing is gone. Named .la it would be selected for ல/ஸ + ZWJ + ீ. It keeps its
+# number. (Abhaya draws lIi and sIi, so the standard needs no iisign-taml.la here.)
+iisign-taml.alt1: iisign.alt1-taml
