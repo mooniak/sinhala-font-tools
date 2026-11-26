@@ -70,6 +70,48 @@ def test_yansaya_da_forms_in_ss01_only(tmp_path):
     assert shape(dya + "ු", {"ss01": True}) == ["dyU._c-sinh"]
 
 
+def test_yansaya_da_oo_form_in_ss01(tmp_path):
+    # ද්‍යෝ: the kombuva moves before the cluster; ා + ් is left on the yansaya.
+    cmap = {**SINHALA_CMAP, 0x0DD9: "esign-sinh"}
+    names = set(cmap.values()) | {"rasign-sinh", "yasign-sinh", "touch-sinh", "space",
+                                  "dyaa._c-sinh", "dyaa_virama._c-sinh",
+                                  "aasign_virama-sinh"}
+    _, shape = shaper(tmp_path, FontInventory(names, set(cmap), cmap))
+    dya = DA + VIRAMA + ZWJ + YA
+    for text in (dya + "ෝ", dya + "ෙ" + "ා" + VIRAMA):     # encoded, and spelt out
+        assert shape(text, {"ss01": True}) == ["esign-sinh", "dyaa_virama._c-sinh"]
+        assert "dyaa_virama._c-sinh" not in shape(text)
+    assert shape(dya + "ො", {"ss01": True}) == ["esign-sinh", "dyaa._c-sinh"]
+
+
+# ---- ZWJ spellings of the prenasalised letters (per-font option) ---------------- #
+
+PRENASALISED = {"ම": "ma-sinh", "බ": "ba-sinh", "ඹ": "mba-sinh", "ඞ": "nga-sinh",
+                "ග": "ga-sinh", "ඟ": "nnga-sinh", "ණ": "nna-sinh", "ඩ": "dda-sinh",
+                "ඬ": "nndda-sinh", "ඤ": "nya-sinh", "ජ": "ja-sinh", "ඦ": "nyja-sinh"}
+
+
+def prenasalised_inventory(*extra: str) -> FontInventory:
+    cmap = {**SINHALA_CMAP, **{ord(ch): g for ch, g in PRENASALISED.items()}}
+    names = set(cmap.values()) | {"rasign-sinh", "yasign-sinh", "touch-sinh", "space",
+                                  "mbU-sinh"} | set(extra)
+    return FontInventory(names, set(cmap), cmap)
+
+
+def test_prenasalised_zwj_only_when_the_font_asks(tmp_path):
+    inv = prenasalised_inventory()
+    _, plain = shaper(tmp_path, inv)
+    assert plain("ම" + VIRAMA + ZWJ + "බ") != ["mba-sinh"]
+    _, shape = shaper(tmp_path, inv, options={"prenasalisedZwj": True})
+    for a, b, letter in (("ම", "බ", "ඹ"), ("ඞ", "ග", "ඟ"), ("ණ", "ඩ", "ඬ"), ("ඤ", "ජ", "ඦ")):
+        assert shape(a + VIRAMA + ZWJ + b) == [PRENASALISED[letter]]
+    # The letter takes its vowel ligatures like the encoded one does.
+    assert shape("ම" + VIRAMA + ZWJ + "බ" + "ු") == shape("ඹු") == ["mbU-sinh"]
+    # Without ZWJ (or with ZWJ before the virama) it is not the letter.
+    assert "mba-sinh" not in shape("ම" + VIRAMA + "බ")
+    assert "mba-sinh" not in shape("ම" + ZWJ + VIRAMA + "බ")
+
+
 # ---- S1: ං + ශ ------------------------------------------------------------------ #
 
 def test_anusvara_sha_is_optional_and_routable(tmp_path):
@@ -158,6 +200,7 @@ def test_font_config_file(tmp_path):
         "  assign: {groups: [{group: DaShape, to: dlig, mode: copy}]}\n"
         "  dist: -113\n"
         "  numerals: {lith: ss07}\n"
+        "  prenasalisedZwj: true\n"
         "  colour: blue\n"
         "tamil:\n"
         "  dist: 5\n", encoding="utf-8")
@@ -166,7 +209,8 @@ def test_font_config_file(tmp_path):
     cfg = load_font_config(path, "sinhala")
     assert [p.name for p in cfg.inject_paths] == ["extra.yaml"]
     assert cfg.assign["groups"][0]["group"] == "DaShape"
-    assert cfg.options == {"dist": -113, "numerals": {"lith": "ss07"}}
+    assert cfg.options == {"dist": -113, "numerals": {"lith": "ss07"},
+                           "prenasalisedZwj": True}
     assert any("colour" in w for w in cfg.warnings)
     assert load_font_config(path, "tamil").options == {"dist": 5}
     assert load_font_config(None, "sinhala").options == {}

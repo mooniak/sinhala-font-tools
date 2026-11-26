@@ -604,7 +604,7 @@ lookup sin_da_subscripts {
   sub da-sinh aasign-sinh by daa._c-sinh;
   sub da-sinh aaesign-sinh by daae._c-sinh;
   sub da-sinh aesign-sinh by dae._c-sinh;
-  sub da-sinh esign-sinh yasign-sinh aasign-sinh by da_yansa_oosign-sinh;
+  sub da-sinh esign-sinh yasign-sinh aasign-sinh by dyaa_virama._c-sinh;
   sub da-sinh yasign_uusign-sinh by dyUu._c-sinh;
   sub da-sinh yasign-sinh by dya._c-sinh;
   sub da-sinh yasign-sinh aasign-sinh by dyaa._c-sinh;

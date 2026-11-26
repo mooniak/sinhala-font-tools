@@ -20,6 +20,10 @@ Conventional Commits — see [../../docs/versioning.md](../../docs/versioning.md
   - Numeral sets, only when a font routes them (`numerals:`): ASCII digits → Lith digits,
     the Lith ten-ligatures, ASCII digits → archaic numbers. Registered for DFLT and latn as
     well as sinh, because a run of ASCII digits is shaped as DFLT.
+- **`prenasalisedZwj`** (font setting, off by default): the ZWJ conjunct spellings become the
+  encoded prenasalised letters in `akhn` (`ම්‍බ → ඹ`, `ඞ්‍ග → ඟ`, `ණ්‍ඩ → ඬ`, `ඤ්‍ජ → ඦ`),
+  in a `PrenasalisedZwj` lookup ahead of the conjuncts. Abhaya Libre keeps its old behaviour
+  with it.
 - **`dist` amount** comes from the font settings (default −90).
 - **Stylistic set names**: `featureNames` from the font settings, else the standard's name
   for the set ("ss01 Da Forms" → "Da Forms"); a set made by routing is named too.

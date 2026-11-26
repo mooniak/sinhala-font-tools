@@ -15,6 +15,7 @@ sinhala:
       - {group: DaShape, to: dlig, mode: copy}
       - {group: AnusvaraSha, to: ss03}
   dist: -113
+  prenasalisedZwj: true
   numerals: {lith: ss07, archaic: ss08}
   featureNames:
     ss01: Sinhala Da forms
@@ -54,6 +55,14 @@ assign:
 
 How far a touching cluster's second consonant moves towards the first (GPOS `dist` on
 `touch-sinh`), in font units. Default −90.
+
+## `prenasalisedZwj`
+
+`true` makes the ZWJ conjunct spellings of the four prenasalised letters become the encoded
+letters: `ම්‍බ → ඹ`, `ඞ්‍ග → ඟ`, `ණ්‍ඩ → ඬ`, `ඤ්‍ජ → ඦ`. Off by default: the standard
+has no rule for these spellings, so they stay two letters. A font that has always mapped
+them to the letters (Abhaya Libre) turns it on so existing text keeps its look. The rules run in `akhn` before the conjuncts, so the
+vowel signs, repaya and yansaya then treat the result like the encoded letter.
 
 ## `numerals`
 

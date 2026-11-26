@@ -131,6 +131,38 @@ def build_akhn(specs: ScriptSpecs) -> tuple[Feature, list[Lookup]]:
     return feat, halant_lookups
 
 
+# The four encoded prenasalised letters and the ZWJ conjunct each is sometimes typed as
+# (ම්‍බ for ඹ). Not in the standard: a font opts in with ``prenasalisedZwj``.
+PRENASALISED_ZWJ = {
+    0x0DB9: (0x0DB8, 0x0DB6),   # ඹ  = ම + බ
+    0x0D9F: (0x0D9E, 0x0D9C),   # ඟ  = ඞ + ග
+    0x0DAC: (0x0DAB, 0x0DA9),   # ඬ  = ණ + ඩ
+    0x0DA6: (0x0DA4, 0x0DA2),   # ඦ  = ඤ + ජ
+}
+
+
+def build_prenasalised_zwj(specs: ScriptSpecs) -> Lookup | None:
+    """akhn: ZWJ conjunct spelling -> the encoded prenasalised letter (ම්‍බ -> ඹ).
+
+    Runs before the conjunct ligatures, so it wins over a drawn mBa-style conjunct. Vowel
+    signs, repaya and yansaya then work on the letter as on any other base."""
+    profile = specs.profile
+    t = profile.tables
+    if not (profile.conjunct_zwj and all(cp in t.consonants for cp in PRENASALISED_ZWJ)):
+        return None
+    lk = Lookup("PrenasalisedZwj",
+                comment="ZWJ conjunct spellings of the prenasalised letters")
+    for letter, (c1, c2) in PRENASALISED_ZWJ.items():
+        lhs = _seq_glyphs(profile, _conjunct_sequence(profile, c1, c2))
+        if lhs is None:
+            continue
+        lk.rules.append(Rule(
+            kind="ligature", inputs=lhs, output=with_ns(base_a(t, letter), profile.namespace),
+            comment=f"{t.consonants[c1]} + {t.consonants[c2]} -> {t.consonants[letter]}",
+        ))
+    return lk if lk.rules else None
+
+
 def _stem_of(name: str, t) -> str:
     """A conjunct-metadata entry like 'ssa' -> its virama stem 'ss' if the entry is
     a base-with-a name; otherwise return as-is (already a stem)."""
@@ -862,10 +894,15 @@ def generate(specs: ScriptSpecs, alt_names: set[str] | None = None,
              options: dict | None = None) -> FeatureDoc:
     """``options`` carries the per-font settings (see :mod:`lankafea.fontconfig`):
     ``dist`` (the touching-cluster shift), ``numerals`` (which features get the
-    Lith / archaic numeral sets) and ``featureNames`` (ssNN names)."""
+    Lith / archaic numeral sets), ``featureNames`` (ssNN names) and
+    ``prenasalisedZwj`` (ZWJ conjunct spellings -> ඹ ඟ ඬ ඦ)."""
     options = options or {}
     doc = FeatureDoc()
     akhn_feat, halant_lookups = build_akhn(specs)
+    if options.get("prenasalisedZwj"):
+        pren_lk = build_prenasalised_zwj(specs)
+        if pren_lk:
+            akhn_feat.lookups.insert(0, pren_lk)
     doc.features.append(akhn_feat)
     for f in (build_rphf(specs), build_vatu(specs)):
         if f:

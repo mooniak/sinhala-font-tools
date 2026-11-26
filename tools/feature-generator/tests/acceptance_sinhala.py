@@ -393,10 +393,6 @@ KNOWN = [
      lambda d: "cU-sinh" in d.hand and "cCU-sinh" in d.generated),
     ("A2", "yasign + virama: hand drops the virama",
      lambda d: "yasign_virama-sinh" in d.generated and "yasign_virama-sinh" not in d.hand),
-    ("A3", "ZWJ conjunct turned into a prenasalised letter",
-     lambda d: d.section == "prenasalised"
-     or (ZWJ in d.text and _has(d.hand, lambda g: re.split(r"[-_]", g)[0].rstrip("IUiu")
-                                in ("mba", "nnga", "nndda", "nyja", "mb", "nng", "nndd", "nyj")))),
     ("S2", "ss02: fpa + candrabindu takes the body-height variant (hand: ss02 ran before "
            "the candrabindu lookup, so fpa kept the tall one)",
      lambda d: d.feature == "ss02" and "fpa-sinh" in d.hand
@@ -408,9 +404,13 @@ KNOWN = [
      and not _has(d.generated, lambda g: g.endswith("_lithzero-sinh"))),
     ("A5", "Lith ninety: hand shows ෯෦ as eighty",
      lambda d: "litheight_lithzero-sinh" in d.hand and "lithnine_lithzero-sinh" in d.generated),
+    ("Y1", "ද්‍යෝ under ss01/dlig takes the drawn dyaa_virama._c (was da_yansa_oosign; the "
+           "hand-written rule put the kombuva after da, so it never matched)",
+     lambda d: "dyaa_virama._c-sinh" in d.generated and "dyaa_virama._c-sinh" not in d.hand),
     # Fixed by the refactor, so no longer known (a difference there is a regression):
     # G1/G2 (never fire), G3 (.rasign), G5 (yansaya Da forms), S1-S3 (sets), P1
-    # (candrabindu), C1 (dist, from the font config).
+    # (candrabindu), C1 (dist, from the font config), A3 (ZWJ prenasalised letters, the
+    # font config's prenasalisedZwj).
 ]
 
 

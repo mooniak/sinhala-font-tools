@@ -13,6 +13,7 @@ file::
       dist: -113                    # touching-cluster shift (GPOS dist)
       numerals: {lith: ss07, archaic: ss08}
       featureNames: {ss01: Sinhala Da forms}
+      prenasalisedZwj: true         # ම්‍බ -> ඹ, ඞ්‍ග -> ඟ, ණ්‍ඩ -> ඬ, ඤ්‍ජ -> ඦ
 
 Everything is optional. ``inject`` and ``assign`` are the existing mechanisms
 (``--inject``, ``--assign``); ``dist``, ``numerals`` and ``featureNames`` are
@@ -27,7 +28,7 @@ from pathlib import Path
 import yaml
 
 CONFIG_NAME = "lankafea.yaml"
-KNOWN_KEYS = {"inject", "assign", "dist", "numerals", "featureNames"}
+KNOWN_KEYS = {"inject", "assign", "dist", "numerals", "featureNames", "prenasalisedZwj"}
 
 
 @dataclass
@@ -69,7 +70,7 @@ def load_font_config(path: Path | str | None, script: str) -> FontConfig:
             cfg.warnings.append(f"{path.name}: inject path {entry!r} not found")
 
     cfg.assign = section.get("assign") or None
-    for key in ("dist", "numerals", "featureNames"):
+    for key in ("dist", "numerals", "featureNames", "prenasalisedZwj"):
         if section.get(key) is not None:
             cfg.options[key] = section[key]
     return cfg
